@@ -1,0 +1,43 @@
+rules_version = '2';
+
+// Firebase console → Firestore Database → Rules хэсэгт энэ агуулгыг хуулж тавиад Publish дарна.
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    // ⚠ Супер админы Gmail — src/config/site.js доторх `admins`-тай ижил байх ёстой
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['ADMIN_GMAIL@gmail.com'];
+    }
+
+    match /users/{uid} {
+      function isOwner() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+      // Зөвшөөрөгдсөн талбарууд л бичигдэнэ
+      function validFields() {
+        return request.resource.data.keys().hasOnly(
+          ['displayName', 'email', 'photoURL', 'solved', 'watched', 'solvedAt', 'lastActiveAt', 'createdAt', 'updatedAt', 'student']
+        );
+      }
+      function changed() {
+        return request.resource.data.diff(resource.data).affectedKeys();
+      }
+
+      // Хэрэглэгч зөвхөн өөрийнхийг, админ бүгдийг уншина
+      allow read: if isOwner() || isAdmin();
+
+      // Хэрэглэгч `student` талбарыг өөрөө тавьж/өөрчилж чадахгүй
+      allow create: if isOwner() && validFields() && !('student' in request.resource.data);
+      allow update: if (isOwner() && validFields() && !changed().hasAny(['student']))
+                    || (isAdmin() && changed().hasOnly(['student', 'updatedAt']));
+      allow delete: if false;
+    }
+
+    // Код ажиллуулах хязгаар (2-р үе шат) — зөвхөн сервер бичнэ
+    match /runLimits/{uid} {
+      allow read, write: if false;
+    }
+  }
+}

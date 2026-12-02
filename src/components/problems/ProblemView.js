@@ -31,6 +31,7 @@ import ArrowForwardRounded from '@mui/icons-material/ArrowForwardRounded';
 import OndemandVideoRounded from '@mui/icons-material/OndemandVideoRounded';
 import ListAltRounded from '@mui/icons-material/ListAltRounded';
 import RichText from '@/components/common/RichText';
+import CodeRunner from './CodeRunner';
 import { useCopy } from '@/components/common/CodeBlock';
 import { LevelChip, TopicChip } from '@/components/common/Chips';
 import useLocalSet, { STORAGE_KEYS } from '@/hooks/useLocalSet';
@@ -136,7 +137,7 @@ export default function ProblemView({ problem, prev, next, lesson }) {
               <Accordion disableGutters elevation={0} sx={{ mt: 2.5 }}>
                 <AccordionSummary expandIcon={<ExpandMoreRounded />}>
                   <Stack direction="row" spacing={1} alignItems="center">
-                    <LightbulbRounded color="primary" />
+                    <LightbulbRounded sx={{ color: 'warning.main' }} />
                     <Typography fontWeight={700}>Зөвлөгөө харах</Typography>
                   </Stack>
                 </AccordionSummary>
@@ -146,6 +147,8 @@ export default function ProblemView({ problem, prev, next, lesson }) {
               </Accordion>
             </motion.div>
           )}
+
+          <CodeRunner problem={problem} />
 
           {/* ───── Өмнөх / Дараах ───── */}
           <Stack direction="row" justifyContent="space-between" spacing={2} sx={{ mt: 4 }}>
@@ -198,7 +201,7 @@ export default function ProblemView({ problem, prev, next, lesson }) {
             </Paper>
 
             <Alert severity="info" variant="outlined" sx={{ borderRadius: 4, bgcolor: '#F3F8FF' }}>
-              Энэ сайт кодыг шалгадаггүй. Бодлогоо өөрийн компьютер дээр бичээд, жишээ тестүүдээр шалгаж үзээрэй.
+              Сайт дээр зөвхөн жишээ тестүүдээр шалгана. Жинхэнэ тестүүд илүү том байж болох тул хязгаарлалтыг анхаарч, хурдан алгоритм бичээрэй.
             </Alert>
 
             {lesson && (

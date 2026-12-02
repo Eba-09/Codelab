@@ -25,11 +25,17 @@ import MenuRounded from '@mui/icons-material/MenuRounded';
 import CloseRounded from '@mui/icons-material/CloseRounded';
 import PlayArrowRounded from '@mui/icons-material/PlayArrowRounded';
 import Logo from './Logo';
+import UserMenu, { UserAvatar } from '@/components/auth/UserMenu';
+import { useAuth } from '@/context/AuthContext';
+import LoginRounded from '@mui/icons-material/LoginRounded';
+import LogoutRounded from '@mui/icons-material/LogoutRounded';
+import AdminPanelSettingsRounded from '@mui/icons-material/AdminPanelSettingsRounded';
 import { NAV_ITEMS, isActivePath } from './navItems';
 
 export default function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const { enabled, user, profile, isAdmin, openAuth, signOut } = useAuth();
   const scrolled = useScrollTrigger({ disableHysteresis: true, threshold: 8 });
 
   // Хуудас солигдоход mobile цэсийг хаана
@@ -94,6 +100,8 @@ export default function Header() {
 
           <Box sx={{ flexGrow: 1 }} />
 
+          <UserMenu />
+
           <Button
             component={Link}
             href="/lessons/1"
@@ -157,6 +165,59 @@ export default function Header() {
             );
           })}
         </List>
+        {enabled && (
+          <>
+            <Divider sx={{ mx: 2 }} />
+            {user ? (
+              <Box sx={{ p: 1.5 }}>
+                <ListItemButton component={Link} href="/profile" sx={{ borderRadius: 3, gap: 1.5 }}>
+                  <UserAvatar user={user} profile={profile} size={32} />
+                  <ListItemText
+                    primary={profile?.displayName || user.displayName || 'Хэрэглэгч'}
+                    secondary={user.email}
+                    primaryTypographyProps={{ fontWeight: 600, noWrap: true }}
+                    secondaryTypographyProps={{ noWrap: true }}
+                  />
+                </ListItemButton>
+                {isAdmin && (
+                  <ListItemButton component={Link} href="/admin" sx={{ borderRadius: 3 }}>
+                    <ListItemIcon sx={{ minWidth: 40, color: 'text.secondary' }}>
+                      <AdminPanelSettingsRounded />
+                    </ListItemIcon>
+                    <ListItemText primary="Админ самбар" primaryTypographyProps={{ fontWeight: 600 }} />
+                  </ListItemButton>
+                )}
+                <ListItemButton
+                  onClick={() => {
+                    setOpen(false);
+                    signOut();
+                  }}
+                  sx={{ borderRadius: 3 }}
+                >
+                  <ListItemIcon sx={{ minWidth: 40, color: 'text.secondary' }}>
+                    <LogoutRounded />
+                  </ListItemIcon>
+                  <ListItemText primary="Гарах" primaryTypographyProps={{ fontWeight: 600 }} />
+                </ListItemButton>
+              </Box>
+            ) : (
+              <Box sx={{ p: 1.5 }}>
+                <ListItemButton
+                  onClick={() => {
+                    setOpen(false);
+                    openAuth('signin');
+                  }}
+                  sx={{ borderRadius: 3 }}
+                >
+                  <ListItemIcon sx={{ minWidth: 40, color: 'text.secondary' }}>
+                    <LoginRounded />
+                  </ListItemIcon>
+                  <ListItemText primary="Нэвтрэх / Бүртгүүлэх" primaryTypographyProps={{ fontWeight: 600 }} />
+                </ListItemButton>
+              </Box>
+            )}
+          </>
+        )}
         <Box sx={{ mt: 'auto', p: 2 }}>
           <Button component={Link} href="/lessons/1" fullWidth size="large" variant="contained" endIcon={<PlayArrowRounded />}>
             Сурч эхлэх
