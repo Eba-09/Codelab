@@ -223,7 +223,7 @@ export default function Header() {
             Сурч эхлэх
           </Button>
           <Typography variant="caption" color="text.secondary" sx={{ display: 'block', textAlign: 'center', mt: 1.5 }}>
-            Бүртгэл шаардлагагүй · 100% үнэгүй
+            Үнэгүй · Бүртгэлгүйгээр үзэх боломжтой
           </Typography>
         </Box>
       </Drawer>

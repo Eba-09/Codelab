@@ -19,15 +19,19 @@ import useLocalSet, { STORAGE_KEYS } from '@/hooks/useLocalSet';
 /* ───────────────────────── Онцлогууд ───────────────────────── */
 export function Features({ stats }) {
   const features = [
-    { icon: <LockOpenRounded />, title: 'Бүртгэлгүй', text: 'Нэвтрэх, бүртгүүлэх шаардлагагүй. Сайтад орсон даруйдаа сурч эхэлнэ.', color: '#1E63E9' },
-    { icon: <OndemandVideoRounded />, title: `${stats.lessons} видео хичээл`, text: 'Дэс дараатай, ойлгомжтой тайлбартай, код жишээтэй хичээлүүд.', color: '#1E63E9' },
-    { icon: <CodeRounded />, title: `${stats.problems}+ бодлого`, text: 'Сэдэв, түвшингээр ангилсан, жишээ тест болон зөвлөгөөтэй.', color: '#1E63E9' },
-    { icon: <TrendingUpRounded />, title: 'Анхнаас ахисан', text: 'Оролт гаралтаас эхлээд DP, граф хүртэл тодорхой замналтай.', color: '#1E63E9' },
+    { icon: <LockOpenRounded />, title: 'Шууд суралцаж эхлэх', text: 'Бүртгэл үүсгэхгүйгээр хичээл, бодлогын санг ашиглах боломжтой.', color: '#1E63E9' },
+    { icon: <OndemandVideoRounded />, title: `${stats.lessons} видео хичээл`, text: 'C++-ийн үндсэн ойлголтуудыг кодын жишээтэй тайлбарласан хичээлүүд.', color: '#1E63E9' },
+    { icon: <CodeRounded />, title: `${stats.problems} бодлого`, text: 'Сэдэв, түвшнээ сонгон бодлого бодож, жишээ тестээр хариугаа шалгаарай.', color: '#1E63E9' },
+    { icon: <TrendingUpRounded />, title: 'Суурнаас ахисан түвшин хүртэл', text: 'Оролт, гаралт, давталтаас эхлээд динамик программчлал, граф хүртэл.', color: '#1E63E9' },
   ];
 
   return (
     <Container maxWidth="lg" component="section" sx={{ py: { xs: 8, md: 12 } }}>
-      <SectionHeader overline="Яагаад бид гэж?" title="Сурахад хэрэгтэй бүхэн нэг дор" subtitle="Энгийн, хурдан, ойлгомжтой. Сурагч бүрт зориулав." />
+      <SectionHeader
+        overline="CodeLab-д юу байгаа вэ"
+        title="C++ сурахад хэрэгтэй хичээл, бодлогууд"
+        subtitle="Хичээлээ үзэж, жишээг дагаж код бичээд, бодлого бодож мэдлэгээ бататгаарай."
+      />
       <Grid container spacing={{ xs: 2, md: 3 }}>
         {features.map((f, i) => (
           <Grid item xs={12} sm={6} md={3} key={f.title}>
@@ -74,8 +78,8 @@ export function PathPreview({ roadmap }) {
       <Container maxWidth="lg">
         <SectionHeader
           overline="Сургалтын зам"
-          title="4 шаттай тодорхой замнал"
-          subtitle="Хаанаас эхлэх, дараа нь юу сурахаа мэдэхгүй байна уу? Энэ замаар яв."
+          title="C++ сурах дараалал"
+          subtitle="C++-ийг анх удаа сурч байгаа бол эхний шатнаас эхлээрэй. Шат бүрийн сэдвийг үзэж, бодлогуудыг нь бодсоор дараагийн түвшинд ахина."
         />
         <Grid container spacing={{ xs: 2, md: 3 }} sx={{ position: 'relative' }}>
           <Box
@@ -152,8 +156,8 @@ export function LessonsPreview({ lessons }) {
       <SectionHeader
         align="left"
         overline="Видео хичээл"
-        title="Эхний хичээлүүдээс эхэл"
-        subtitle="Хичээл бүр код жишээ, дасгал бодлоготой."
+        title="C++ хичээлүүд"
+        subtitle="Хичээлүүдийг дарааллаар нь үзэж, кодын жишээг өөрөө ажиллуулан, дасгал бодлогоор ойлголтоо бататгаарай."
         action={
           <Button component={Link} href="/lessons" endIcon={<ArrowForwardRounded />}>
             Бүх хичээл
@@ -186,10 +190,10 @@ export function ProblemsPreview({ problems, topics }) {
                 Бодлогын сан
               </Typography>
               <Typography variant="h3" component="h2" sx={{ mt: 1, mb: 2 }}>
-                Бодож байж л сурна
+                Сурсан зүйлээ бодлогоор бататгаарай
               </Typography>
               <Typography color="text.secondary" sx={{ lineHeight: 1.75, mb: 3 }}>
-                Бодлого бүр жишээ оролт гаралт, хязгаарлалт, зөвлөгөөтэй. Сэдвээ сонгоод дадлагажаарай.
+                Сэдэв болон түвшнээр бодлогоо сонгоно. Оролт, гаралтын жишээг харж, өөрийн кодыг бичээд тестээр шалгаарай.
               </Typography>
               <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap" sx={{ mb: 3.5 }}>
                 {topics.map((t) => (
@@ -247,10 +251,10 @@ export function CallToAction() {
           />
           <Box sx={{ position: 'relative' }}>
             <Typography variant="h3" component="h2" sx={{ mb: 2 }}>
-              Өнөөдөр анхны программаа бич
+              Эхний хичээлээ үзэж эхлээрэй
             </Typography>
             <Typography sx={{ opacity: 0.9, maxWidth: 560, mx: 'auto', mb: 4, fontSize: { xs: '1rem', md: '1.1rem' } }}>
-              Бүртгэл хэрэггүй, төлбөр хэрэггүй. Ганцхан товч дараад эхлэхэд л хангалттай.
+              C++-ийг анхнаас нь сурах гэж байгаа бол нэгдүгээр хичээлээс эхэлж болно.
             </Typography>
             <Button
               component={Link}

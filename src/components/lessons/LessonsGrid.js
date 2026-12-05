@@ -6,9 +6,11 @@ import LessonCard from './LessonCard';
 import Reveal from '@/components/common/Reveal';
 import PageHero from '@/components/common/PageHero';
 import useLocalSet, { STORAGE_KEYS } from '@/hooks/useLocalSet';
+import { useAuth } from '@/context/AuthContext';
 
 export default function LessonsGrid({ lessons }) {
   const watched = useLocalSet(STORAGE_KEYS.watched);
+  const { user } = useAuth();
   const pct = Math.round((watched.size / lessons.length) * 100);
 
   return (
@@ -17,7 +19,7 @@ export default function LessonsGrid({ lessons }) {
         icon={<OndemandVideoRounded />}
         overline="Видео хичээл"
         title="C++ видео хичээлүүд"
-        subtitle="Анхан шатнаас өрсөлдөөнт программчлал хүртэл дэс дараатай 10 хичээл. Бүртгэлгүйгээр шууд үзээрэй."
+        subtitle={`Суурь ойлголтоос динамик программчлал, граф хүртэлх ${lessons.length} хичээл. Дарааллаар нь үзэж, хичээл бүрийн кодын жишээ, дасгал бодлогыг хийгээрэй.`}
       >
         <Paper variant="outlined" sx={{ p: 2, mt: 3, maxWidth: 420, bgcolor: 'rgba(255,255,255,0.8)' }}>
           <Stack direction="row" justifyContent="space-between" sx={{ mb: 1 }}>
@@ -44,7 +46,7 @@ export default function LessonsGrid({ lessons }) {
         </Grid>
         <Box sx={{ textAlign: 'center', mt: 5 }}>
           <Typography variant="body2" color="text.secondary">
-            Ахиц таны төхөөрөмж дээр хадгалагдана — бүртгэл шаардлагагүй.
+            {user ? 'Үзсэн хичээлүүд таны бүртгэлд хадгалагдана.' : 'Үзсэн хичээлүүд энэ төхөөрөмж дээр хадгалагдана. Нэвтэрвэл бүх төхөөрөмж дээр харагдана.'}
           </Typography>
         </Box>
       </Container>

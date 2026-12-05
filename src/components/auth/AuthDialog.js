@@ -28,8 +28,8 @@ import { authErrorMessage, isSilentAuthError } from '@/lib/authErrors';
 import { siteConfig } from '@/config/site';
 
 const TITLES = {
-  signin: { title: 'Нэвтрэх', sub: 'Ахицаа бүх төхөөрөмж дээрээ хадгална.' },
-  signup: { title: 'Бүртгүүлэх', sub: 'Үнэгүй. Хэдхэн секунд л болно.' },
+  signin: { title: 'Нэвтрэх', sub: 'Нэвтэрвэл таны ахиц бүх төхөөрөмж дээр хадгалагдана.' },
+  signup: { title: 'Бүртгүүлэх', sub: 'Бүртгэл үнэгүй. Ахиц тань бүх төхөөрөмж дээр хадгалагдана.' },
   reset: { title: 'Нууц үг сэргээх', sub: 'Бүртгэлтэй и-мэйлээ оруулбал сэргээх холбоос илгээнэ.' },
 };
 
@@ -268,7 +268,7 @@ export default function AuthDialog({ open, initialMode = 'signin', onClose }) {
         )}
 
         <Typography variant="caption" color="text.secondary" sx={{ display: 'block', textAlign: 'center', mt: 3 }}>
-          Бүртгэл заавал биш — {siteConfig.name}-ийн бүх хичээл, бодлого нэвтрэлгүйгээр ч нээлттэй.
+          Хичээл үзэх, бодлого уншихад бүртгэл шаардлагагүй.
         </Typography>
       </DialogContent>
     </Dialog>

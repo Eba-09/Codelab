@@ -88,7 +88,7 @@ export default function Footer() {
             © {new Date().getFullYear()} {siteConfig.name}. Бүх эрх хуулиар хамгаалагдсан.
           </Typography>
           <Typography variant="body2" sx={{ color: '#7C8DB5' }}>
-            Бүртгэлгүй · Үнэгүй · Сурагчдад зориулав
+            Видео хичээл · Бодлогын сан · Сургалтын зам
           </Typography>
         </Box>
       </Container>

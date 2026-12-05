@@ -35,6 +35,7 @@ import CodeRunner from './CodeRunner';
 import { useCopy } from '@/components/common/CodeBlock';
 import { LevelChip, TopicChip } from '@/components/common/Chips';
 import useLocalSet, { STORAGE_KEYS } from '@/hooks/useLocalSet';
+import { useAuth } from '@/context/AuthContext';
 import { FONT_MONO } from '@/theme/theme';
 
 const fadeUp = (delay = 0) => ({
@@ -45,6 +46,7 @@ const fadeUp = (delay = 0) => ({
 
 export default function ProblemView({ problem, prev, next, lesson }) {
   const solved = useLocalSet(STORAGE_KEYS.solved);
+  const { user } = useAuth();
   const isSolved = solved.has(problem.id);
 
   return (
@@ -170,7 +172,7 @@ export default function ProblemView({ problem, prev, next, lesson }) {
                   {next.code}. {next.title}
                 </Box>
                 <Box component="span" sx={{ display: { xs: 'inline', sm: 'none' } }}>
-                  Дараах
+                  Дараагийн
                 </Box>
               </Button>
             )}
@@ -196,12 +198,12 @@ export default function ProblemView({ problem, prev, next, lesson }) {
                 {isSolved ? 'Бодсон' : 'Бодсон гэж тэмдэглэх'}
               </Button>
               <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1.25 }}>
-                Төлөв таны төхөөрөмж дээр хадгалагдана.
+                {user ? 'Таны бүртгэлд хадгалагдана.' : 'Энэ төхөөрөмж дээр хадгалагдана. Нэвтэрвэл бүх төхөөрөмж дээр харагдана.'}
               </Typography>
             </Paper>
 
             <Alert severity="info" variant="outlined" sx={{ borderRadius: 4, bgcolor: '#F3F8FF' }}>
-              «Илгээх» дарахад кодыг жишээ болон нууц тестүүдээр шалгана. Хязгаарын утгууд (хамгийн бага, хамгийн их) дээр анхаарч, хурдан алгоритм бичээрэй.
+              Хязгаарлалтыг анхаарч уншаарай: код хамгийн бага, хамгийн их утга дээр ч зөв, хугацаандаа багтаж ажиллах ёстой.
             </Alert>
 
             {lesson && (

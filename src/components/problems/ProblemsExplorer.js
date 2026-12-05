@@ -154,8 +154,8 @@ export default function ProblemsExplorer({ problems }) {
       <PageHero
         icon={<CodeRounded />}
         overline="Бодлогын сан"
-        title="Бодлого бодож дадлагажъя"
-        subtitle="Сэдэв, түвшингээр шүүж хайгаад, өөрийн компьютер дээр бодоод жишээ тестээр шалгаарай."
+        title="C++ бодлогууд"
+        subtitle="Сурч буй сэдэв, түвшиндээ тохирох бодлогоо сонгоорой. Бодлого бүр нөхцөл, оролт гаралтын жишээ, хязгаарлалттай."
       >
         <Grid container spacing={1.5} sx={{ mt: 3, maxWidth: 760 }}>
           <StatBox label="Нийт бодлого" value={problems.length} />
@@ -191,7 +191,7 @@ export default function ProblemsExplorer({ problems }) {
               <TextField
                 fullWidth
                 size="small"
-                placeholder="Нэр, дугаар, сэдвээр хайх (жишээ: граф, P012)"
+                placeholder="Бодлогын нэр, дугаар (P012), сэдэв"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 InputProps={{
@@ -271,10 +271,10 @@ export default function ProblemsExplorer({ problems }) {
           <Paper variant="outlined" sx={{ p: 6, textAlign: 'center' }}>
             <SearchOffRounded sx={{ fontSize: 48, color: '#C3CEE6' }} />
             <Typography variant="h6" sx={{ mt: 1 }}>
-              Илэрц олдсонгүй
+              Тохирох бодлого олдсонгүй
             </Typography>
             <Typography color="text.secondary" sx={{ mb: 2 }}>
-              Шүүлтүүрээ өөрчилж үзээрэй.
+              Хайлтын үг эсвэл шүүлтүүрээ өөрчилж үзнэ үү.
             </Typography>
             <Button onClick={reset} variant="outlined">
               Шүүлтүүр цэвэрлэх
@@ -313,7 +313,7 @@ export default function ProblemsExplorer({ problems }) {
                           sx={{ cursor: 'pointer', '&:last-child td': { border: 0 } }}
                         >
                           <TableCell align="center" onClick={(e) => e.stopPropagation()}>
-                            <Tooltip title={done ? 'Бодсон — дарж буцаах' : 'Бодсон гэж тэмдэглэх'}>
+                            <Tooltip title={done ? 'Бодсон. Дарвал тэмдэглэгээ арилна' : 'Бодсон гэж тэмдэглэх'}>
                               <Box
                                 component="button"
                                 type="button"

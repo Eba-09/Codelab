@@ -3,7 +3,7 @@ import { getAllLessons } from '@/lib/data';
 
 export const metadata = {
   title: 'Видео хичээл',
-  description: 'C++ хэлийг анхан шатнаас өрсөлдөөнт программчлал хүртэл сурах 10 видео хичээл.',
+  description: 'C++-ийн суурь ойлголтоос динамик программчлал, граф хүртэлх видео хичээлүүд — кодын жишээ, дасгал бодлоготой.',
 };
 
 export default function LessonsPage() {

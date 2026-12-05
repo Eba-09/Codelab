@@ -108,7 +108,7 @@ export default function LessonView({ lesson, prev, next, allLessons, practice })
                       {lesson.summary}
                     </Typography>
                     <Typography variant="h6" sx={{ mt: 3, mb: 1.5 }}>
-                      Энэ хичээлээр сурах зүйлс
+                      Энэ хичээлд үзэх сэдвүүд
                     </Typography>
                     <Grid container spacing={1.5}>
                       {lesson.points.map((p) => (
@@ -132,7 +132,7 @@ export default function LessonView({ lesson, prev, next, allLessons, practice })
 
                 {tab === 2 && (
                   <Stack spacing={1.25}>
-                    {practice.length === 0 && <Typography color="text.secondary">Энэ хичээлд дасгал бодлого хараахан нэмэгдээгүй байна.</Typography>}
+                    {practice.length === 0 && <Typography color="text.secondary">Энэ хичээлийн дасгал бодлого одоогоор нэмэгдээгүй байна.</Typography>}
                     {practice.map((p) => (
                       <ProblemListItem key={p.id} problem={p} solved={solved.has(p.id)} />
                     ))}

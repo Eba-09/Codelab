@@ -63,7 +63,7 @@ const saveDraft = (id, code) => {
 };
 
 const VERDICT = {
-  accepted: { severity: 'success', text: 'Зөв бодолт! Бүх тест давлаа.' },
+  accepted: { severity: 'success', text: 'Зөв хариу. Бүх тест давлаа.' },
   wrong_answer: { severity: 'error', text: 'Буруу хариу (Wrong Answer)' },
   runtime_error: { severity: 'error', text: 'Ажиллах үеийн алдаа (Runtime Error)' },
   timeout: { severity: 'warning', text: 'Хугацаа хэтэрсэн (Time Limit Exceeded)' },
@@ -127,7 +127,7 @@ export default function CodeWorkspace({ problem }) {
         body: JSON.stringify({ code, ...payload }),
       });
     } catch {
-      throw new Error('Сервертэй холбогдож чадсангүй. Интернэт холболтоо шалгана уу.');
+      throw new Error('Сервертэй холбогдож чадсангүй. Интернэт холболтоо шалгаад дахин илгээнэ үү.');
     }
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.error || `Алдаа (${res.status})`);
@@ -146,9 +146,9 @@ export default function CodeWorkspace({ problem }) {
       if (judge.verdict === 'accepted') {
         if (!solved.has(problem.id)) {
           solved.toggle(problem.id);
-          notify(`Бүх ${judge.total} тест давлаа! Бодлогыг "Бодсон" гэж тэмдэглэлээ.`);
+          notify(`Бүх ${judge.total} тест давлаа. Бодлого «Бодсон» гэж тэмдэглэгдлээ.`);
         } else {
-          notify(`Бүх ${judge.total} тест давлаа!`);
+          notify(`Бүх ${judge.total} тест давлаа.`);
         }
       }
     } catch (e) {
@@ -231,9 +231,9 @@ export default function CodeWorkspace({ problem }) {
         <Typography variant="caption" color="text.secondary" sx={{ display: { xs: 'none', lg: 'block' }, whiteSpace: 'nowrap' }}>
           Ctrl + Enter — илгээх
         </Typography>
-        <Tooltip title="Загвар код руу буцаах">
+        <Tooltip title="Кодыг анхны загвар руу буцаана">
           <Button color="inherit" startIcon={<RestartAltRounded />} onClick={reset} disabled={Boolean(busy)} sx={{ color: 'text.secondary', whiteSpace: 'nowrap', flexShrink: 0 }}>
-            Цэвэрлэх
+            Дахин эхлэх
           </Button>
         </Tooltip>
       </Stack>
@@ -291,7 +291,7 @@ function JudgePanel({ result }) {
   if (!result) {
     return (
       <Typography variant="body2" color="text.secondary">
-        «Илгээх» дарахад таны код жишээ тестүүд болон нууц тестүүд дээр ажиллаж, хариуг харьцуулна. Бүх тест давбал бодлого автоматаар «Бодсон» болно.
+        «Илгээх» дарвал таны код жишээ болон нууц тестүүд дээр ажиллана. Бүх тестийг давбал бодлого «Бодсон» гэж тэмдэглэгдэнэ.
       </Typography>
     );
   }
@@ -322,7 +322,7 @@ function JudgePanel({ result }) {
           </Stack>
           {hidden.some((c) => c.status !== 'pass') && (
             <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1 }}>
-              Нууц тестийн оролт харагдахгүй. Хязгаарын утгууд (хамгийн бага/их тоо, long long хэрэгтэй эсэх, n = 1 гэх мэт) дээр кодоо «Өөрийн оролт» хэсэгт туршаарай.
+              Нууц тестийн оролтыг харуулахгүй. Хязгаарын утгууд (хамгийн бага, хамгийн их тоо, n = 1, long long хэрэгтэй эсэх) дээр кодоо «Өөрийн оролт» хэсэгт туршаарай.
             </Typography>
           )}
         </Box>
@@ -390,7 +390,7 @@ function CompileError({ text }) {
   return (
     <Box>
       <Alert severity="error" sx={{ borderRadius: 3, mb: 1.5 }}>
-        <b>Хөрвүүлэлтийн алдаа (Compile Error)</b> — кодоо шалгаад дахин оролдоно уу.
+        <b>Хөрвүүлэлтийн алдаа (Compile Error)</b> — доорх мөрийг засаад дахин илгээнэ үү.
       </Alert>
       <Mono error>{text}</Mono>
     </Box>

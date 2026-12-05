@@ -64,28 +64,28 @@ export default function Hero({ stats }) {
               <motion.div variants={item}>
                 <Chip
                   icon={<LockOpenRounded sx={{ fontSize: 18 }} />}
-                  label="100% үнэгүй · Бүртгэл шаардлагагүй"
+                  label="Үнэгүй · Бүртгэлгүйгээр үзэх боломжтой"
                   sx={{ bgcolor: '#fff', color: 'primary.main', border: '1px solid #D5E2FB', mb: 3, px: 0.5, '& .MuiChip-icon': { color: 'primary.main' } }}
                 />
               </motion.div>
               <motion.div variants={item}>
-                <Typography variant="h1" sx={{ fontSize: { xs: '2.4rem', sm: '3.1rem', md: '3.6rem' } }}>
-                  C++ хэлийг{' '}
+                <Typography variant="h1" sx={{ fontSize: { xs: '2.2rem', sm: '2.9rem', md: '3.25rem' } }}>
+                  C++-ийг сурч,{' '}
                   <Box component="span" className="text-gradient">
-                    тэгээс
+                    алгоритмын бодлого
                   </Box>{' '}
-                  олимпиад хүртэл сур
+                  бодож эхлээрэй
                 </Typography>
               </motion.div>
               <motion.div variants={item}>
                 <Typography color="text.secondary" sx={{ mt: 2.5, fontSize: { xs: '1.05rem', md: '1.2rem' }, lineHeight: 1.7, maxWidth: 540 }}>
-                  Сурагчдад зориулсан видео хичээл ба бодлогын сан. Анхны <code>cout</code>-оос эхлээд динамик программчлал, граф хүртэл алхам алхмаар.
+                  Монгол сурагчдад зориулсан C++ видео хичээл, алгоритмын бодлогын сан. Суурь ойлголтуудаас эхлээд олимпиадын бодлогуудыг бодох хүртэл өөрийн хурдаар суралцаарай.
                 </Typography>
               </motion.div>
               <motion.div variants={item}>
                 <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ mt: 4 }}>
                   <Button component={Link} href="/lessons/1" size="large" variant="contained" startIcon={<PlayArrowRounded />}>
-                    Хичээл үзэж эхлэх
+                    1-р хичээлийг үзэх
                   </Button>
                   <Button
                     component={Link}
@@ -103,8 +103,8 @@ export default function Hero({ stats }) {
                 <Stack direction="row" spacing={{ xs: 3, sm: 5 }} sx={{ mt: 5 }}>
                   {[
                     { value: stats.lessons, label: 'Видео хичээл' },
-                    { value: `${stats.problems}+`, label: 'Бодлого' },
-                    { value: '0₮', label: 'Төлбөр' },
+                    { value: stats.problems, label: 'Бодлого' },
+                    { value: '0₮', label: 'Төлбөргүй' },
                   ].map((s) => (
                     <Box key={s.label}>
                       <Typography sx={{ fontSize: { xs: 26, md: 32 }, fontWeight: 800, color: 'text.primary', lineHeight: 1 }}>{s.value}</Typography>
@@ -133,15 +133,15 @@ export default function Hero({ stats }) {
               <FloatBadge
                 icon={<BoltRounded />}
                 title="O(n log n)"
-                text="Хурдан алгоритм"
+                text="Хугацааны үнэлгээ"
                 color="#1E63E9"
                 sx={{ top: { xs: -18, md: -26 }, right: { xs: -4, md: -28 } }}
                 delay={0.7}
               />
               <FloatBadge
                 icon={<EmojiEventsRounded />}
-                title="Олимпиад"
-                text="Бэлтгэлд зориулсан"
+                title="DP, граф"
+                text="Олимпиадын сэдвүүд"
                 color="#1E63E9"
                 sx={{ bottom: { xs: -22, md: -30 }, left: { xs: -4, md: -32 } }}
                 delay={0.9}

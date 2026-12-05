@@ -45,7 +45,7 @@ export default function VideoPlayer({ url, title }) {
             Видео удахгүй нэмэгдэнэ
           </Typography>
           <Typography variant="body2" sx={{ opacity: 0.8, mt: 0.5 }}>
-            Энэ хичээлийн бичлэг хараахан байршаагүй байна.
+            Хичээлийн тойм, кодын жишээг доороос үзэх боломжтой.
           </Typography>
         </Box>
       </Box>

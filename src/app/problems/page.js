@@ -4,7 +4,7 @@ import { getProblemList } from '@/lib/data';
 
 export const metadata = {
   title: 'Бодлогын сан',
-  description: 'C++ хэлээр бодох, сэдэв ба түвшингээр ангилсан бодлогын сан.',
+  description: 'Сэдэв болон түвшнээр ангилсан C++ бодлогууд — нөхцөл, оролт гаралтын жишээ, хязгаарлалттай.',
 };
 
 export default function ProblemsPage() {

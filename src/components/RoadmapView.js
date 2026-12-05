@@ -10,8 +10,9 @@ import PageHero from '@/components/common/PageHero';
 import Reveal from '@/components/common/Reveal';
 import { TopicChip } from '@/components/common/Chips';
 import useLocalSet, { STORAGE_KEYS } from '@/hooks/useLocalSet';
+import { getTopic } from '@/data/topics';
 
-export default function RoadmapView({ roadmap, lessons, problemsByTopic }) {
+export default function RoadmapView({ roadmap, lessons, problemsByStage }) {
   const watched = useLocalSet(STORAGE_KEYS.watched);
   const lessonMap = Object.fromEntries(lessons.map((l) => [l.id, l]));
 
@@ -20,8 +21,8 @@ export default function RoadmapView({ roadmap, lessons, problemsByTopic }) {
       <PageHero
         icon={<RouteRounded />}
         overline="Сургалтын зам"
-        title="Тэгээс олимпиад хүртэлх замнал"
-        subtitle="Шат бүрийн хичээлийг үзээд, холбогдох сэдвийн бодлогуудыг бодож дараагийн шат руу шилжээрэй."
+        title="C++ сурах дараалал"
+        subtitle="C++-ийг анх удаа сурч байгаа бол 1-р шатнаас эхлээрэй. Шат бүрийн хичээлийг үзээд, тухайн сэдвийн бодлогуудыг бодож дараагийн шат руу шилжинэ."
       />
 
       <Container maxWidth="md" sx={{ py: { xs: 5, md: 8 } }}>
@@ -126,7 +127,7 @@ export default function RoadmapView({ roadmap, lessons, problemsByTopic }) {
                       </Grid>
 
                       <Typography variant="body2" fontWeight={600} sx={{ mb: 1 }}>
-                        Дадлага хийх сэдвүүд
+                        Бодлогын сэдвүүд{problemsByStage?.[stage.step] ? ` · ${problemsByStage[stage.step]} бодлого` : ''}
                       </Typography>
                       <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap" sx={{ mb: 2.5 }}>
                         {stage.topics.map((t) => (
@@ -140,7 +141,7 @@ export default function RoadmapView({ roadmap, lessons, problemsByTopic }) {
                         endIcon={<ArrowForwardRounded />}
                         sx={{ color: stage.color }}
                       >
-                        {stage.topics.reduce((s, t) => s + (problemsByTopic[t] || 0), 0)} бодлого бодох
+                        «{getTopic(stage.topics[0]).label}» сэдвээс бодож эхлэх
                       </Button>
                     </Paper>
                   </Box>

@@ -10,18 +10,13 @@ import { LevelMeter } from '@/components/common/Chips';
 import { LEVELS, TOPICS } from '@/data/topics';
 import { FONT_MONO } from '@/theme/theme';
 import { fmtDate, isInactive, relativeDay, summarize } from './adminUtils';
-
 export default function StudentDrawer({ user, problems, lessons, topics, onClose, onToggle, pending }) {
   const data = useMemo(() => {
     if (!user) return null;
     const s = summarize(user, problems, topics);
     const byId = new Map(problems.map((p) => [p.id, p]));
-
-    // Сэдвүүд: сул нь эхэндээ
     const topicList = topics.map((t) => ({ key: t, ...s.byTopic[t] })).sort((a, b) => a.pct - b.pct || b.total - a.total);
     const weak = topicList.filter((t) => t.total >= 3 && t.pct < 30).slice(0, 3);
-
-    // Түүх: огноогоор бүлэглэнэ
     const dated = [];
     const undated = [];
     for (const id of user.solved) {
