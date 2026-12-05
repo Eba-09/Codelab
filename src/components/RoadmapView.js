@@ -21,8 +21,8 @@ export default function RoadmapView({ roadmap, lessons, problemsByStage }) {
       <PageHero
         icon={<RouteRounded />}
         overline="Сургалтын зам"
-        title="C++ сурах дараалал"
-        subtitle="C++-ийг анх удаа сурч байгаа бол 1-р шатнаас эхлээрэй. Шат бүрийн хичээлийг үзээд, тухайн сэдвийн бодлогуудыг бодож дараагийн шат руу шилжинэ."
+        title="Сурах дараалал"
+        subtitle="Анх удаа сурч байгаа бол 1-р шатнаас эхлээрэй. Шат бүрийн хичээлийг үзээд, тухайн сэдвийн бодлогуудыг бодож дараагийн шат руу шилжинэ."
       />
 
       <Container maxWidth="md" sx={{ py: { xs: 5, md: 8 } }}>

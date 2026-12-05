@@ -79,7 +79,7 @@ export default function Hero({ stats }) {
               </motion.div>
               <motion.div variants={item}>
                 <Typography color="text.secondary" sx={{ mt: 2.5, fontSize: { xs: '1.05rem', md: '1.2rem' }, lineHeight: 1.7, maxWidth: 540 }}>
-                  Монгол сурагчдад зориулсан C++ видео хичээл, алгоритмын бодлогын сан. Суурь ойлголтуудаас эхлээд олимпиадын бодлогуудыг бодох хүртэл өөрийн хурдаар суралцаарай.
+                  Монгол сурагчдад зориулсан видео хичээл, бодлогын сан. Суурь ойлголтуудаас эхлээд олимпиадын бодлого бодох хүртэл өөрийн хурдаар суралцаарай.
                 </Typography>
               </motion.div>
               <motion.div variants={item}>

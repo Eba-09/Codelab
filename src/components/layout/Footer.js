@@ -24,7 +24,7 @@ export default function Footer() {
         <Grid container spacing={{ xs: 4, md: 6 }}>
           <Grid item xs={12} md={5}>
             <Logo light />
-            <Typography sx={{ color: '#A9B8DA', mt: 2, maxWidth: 380, lineHeight: 1.7 }}>{siteConfig.description}</Typography>
+            <Typography sx={{ color: '#A9B8DA', mt: 2, maxWidth: 380, lineHeight: 1.7 }}>{siteConfig.about}</Typography>
             <Stack direction="row" spacing={1} sx={{ mt: 2.5 }}>
               {[
                 { href: siteConfig.socials.facebook, icon: <FacebookRounded />, label: 'Facebook' },

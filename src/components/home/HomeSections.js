@@ -20,7 +20,7 @@ import useLocalSet, { STORAGE_KEYS } from '@/hooks/useLocalSet';
 export function Features({ stats }) {
   const features = [
     { icon: <LockOpenRounded />, title: 'Шууд суралцаж эхлэх', text: 'Бүртгэл үүсгэхгүйгээр хичээл, бодлогын санг ашиглах боломжтой.', color: '#1E63E9' },
-    { icon: <OndemandVideoRounded />, title: `${stats.lessons} видео хичээл`, text: 'C++-ийн үндсэн ойлголтуудыг кодын жишээтэй тайлбарласан хичээлүүд.', color: '#1E63E9' },
+    { icon: <OndemandVideoRounded />, title: `${stats.lessons} видео хичээл`, text: 'Үндсэн ойлголтуудыг кодын жишээтэй тайлбарласан хичээлүүд.', color: '#1E63E9' },
     { icon: <CodeRounded />, title: `${stats.problems} бодлого`, text: 'Сэдэв, түвшнээ сонгон бодлого бодож, жишээ тестээр хариугаа шалгаарай.', color: '#1E63E9' },
     { icon: <TrendingUpRounded />, title: 'Суурнаас ахисан түвшин хүртэл', text: 'Оролт, гаралт, давталтаас эхлээд динамик программчлал, граф хүртэл.', color: '#1E63E9' },
   ];
@@ -29,7 +29,7 @@ export function Features({ stats }) {
     <Container maxWidth="lg" component="section" sx={{ py: { xs: 8, md: 12 } }}>
       <SectionHeader
         overline="CodeLab-д юу байгаа вэ"
-        title="C++ сурахад хэрэгтэй хичээл, бодлогууд"
+        title="Хичээл ба бодлогын сан"
         subtitle="Хичээлээ үзэж, жишээг дагаж код бичээд, бодлого бодож мэдлэгээ бататгаарай."
       />
       <Grid container spacing={{ xs: 2, md: 3 }}>
@@ -78,8 +78,8 @@ export function PathPreview({ roadmap }) {
       <Container maxWidth="lg">
         <SectionHeader
           overline="Сургалтын зам"
-          title="C++ сурах дараалал"
-          subtitle="C++-ийг анх удаа сурч байгаа бол эхний шатнаас эхлээрэй. Шат бүрийн сэдвийг үзэж, бодлогуудыг нь бодсоор дараагийн түвшинд ахина."
+          title="Сурах дараалал"
+          subtitle="Анх удаа сурч байгаа бол эхний шатнаас эхлээрэй. Шат бүрийн сэдвийг үзэж, бодлогуудыг нь бодсоор дараагийн түвшинд ахина."
         />
         <Grid container spacing={{ xs: 2, md: 3 }} sx={{ position: 'relative' }}>
           <Box
@@ -156,7 +156,7 @@ export function LessonsPreview({ lessons }) {
       <SectionHeader
         align="left"
         overline="Видео хичээл"
-        title="C++ хичээлүүд"
+        title="Эхний гурван хичээл"
         subtitle="Хичээлүүдийг дарааллаар нь үзэж, кодын жишээг өөрөө ажиллуулан, дасгал бодлогоор ойлголтоо бататгаарай."
         action={
           <Button component={Link} href="/lessons" endIcon={<ArrowForwardRounded />}>
@@ -254,7 +254,7 @@ export function CallToAction() {
               Эхний хичээлээ үзэж эхлээрэй
             </Typography>
             <Typography sx={{ opacity: 0.9, maxWidth: 560, mx: 'auto', mb: 4, fontSize: { xs: '1rem', md: '1.1rem' } }}>
-              C++-ийг анхнаас нь сурах гэж байгаа бол нэгдүгээр хичээлээс эхэлж болно.
+              Программчлалыг анхнаас нь сурах гэж байгаа бол нэгдүгээр хичээлээс эхэлж болно.
             </Typography>
             <Button
               component={Link}

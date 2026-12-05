@@ -154,8 +154,8 @@ export default function ProblemsExplorer({ problems }) {
       <PageHero
         icon={<CodeRounded />}
         overline="Бодлогын сан"
-        title="C++ бодлогууд"
-        subtitle="Сурч буй сэдэв, түвшиндээ тохирох бодлогоо сонгоорой. Бодлого бүр нөхцөл, оролт гаралтын жишээ, хязгаарлалттай."
+        title="Сэдэв, түвшнээр ангилсан бодлогууд"
+        subtitle="Сурч буй зүйлдээ тохирох бодлогоо сонгоорой. Бодлого бүр нөхцөл, оролт гаралтын жишээ, хязгаарлалттай."
       >
         <Grid container spacing={1.5} sx={{ mt: 3, maxWidth: 760 }}>
           <StatBox label="Нийт бодлого" value={problems.length} />

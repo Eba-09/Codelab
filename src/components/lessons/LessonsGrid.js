@@ -18,7 +18,7 @@ export default function LessonsGrid({ lessons }) {
       <PageHero
         icon={<OndemandVideoRounded />}
         overline="Видео хичээл"
-        title="C++ видео хичээлүүд"
+        title="Хичээлүүд"
         subtitle={`Суурь ойлголтоос динамик программчлал, граф хүртэлх ${lessons.length} хичээл. Дарааллаар нь үзэж, хичээл бүрийн кодын жишээ, дасгал бодлогыг хийгээрэй.`}
       >
         <Paper variant="outlined" sx={{ p: 2, mt: 3, maxWidth: 420, bgcolor: 'rgba(255,255,255,0.8)' }}>
