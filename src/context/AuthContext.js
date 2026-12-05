@@ -193,8 +193,15 @@ export function AuthProvider({ children }) {
         ensureClient()
           .then((c) => c.setProgress(user.uid, field, id, add))
           .catch((err) => {
-            console.error('[progress] toggle', err);
-            notify('Хадгалж чадсангүй. Интернэт холболтоо шалгана уу.', 'error');
+            console.error('[progress] toggle', err?.code, err);
+            notify(
+              err?.code === 'permission-denied'
+                ? 'Хадгалах эрхгүй байна (Firestore rules). Админ firestore.rules-ийг Firebase console-д Publish хийх шаардлагатай.'
+                : err?.code === 'unavailable'
+                  ? 'Хадгалж чадсангүй. Интернэт холболтоо шалгана уу.'
+                  : `Хадгалж чадсангүй (${err?.code || err?.message || 'алдаа'}).`,
+              'error',
+            );
           });
         return;
       }

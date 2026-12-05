@@ -62,14 +62,12 @@ const saveDraft = (id, code) => {
   }
 };
 
-/** Мөр бүрийн төгсгөлийн зай, файлын төгсгөлийн хоосон мөрийг үл тооно */
-const normalize = (s = '') =>
-  String(s)
-    .replace(/\r/g, '')
-    .split('\n')
-    .map((l) => l.trimEnd())
-    .join('\n')
-    .replace(/\n+$/, '');
+const VERDICT = {
+  accepted: { severity: 'success', text: 'Зөв бодолт! Бүх тест давлаа.' },
+  wrong_answer: { severity: 'error', text: 'Буруу хариу (Wrong Answer)' },
+  runtime_error: { severity: 'error', text: 'Ажиллах үеийн алдаа (Runtime Error)' },
+  timeout: { severity: 'warning', text: 'Хугацаа хэтэрсэн (Time Limit Exceeded)' },
+};
 
 const STATUS = {
   pass: { label: 'Зөв', color: 'success', icon: <CheckCircleRounded /> },
@@ -96,9 +94,9 @@ export default function CodeWorkspace({ problem }) {
   const [code, setCode] = useState(TEMPLATE);
   const [tab, setTab] = useState('examples');
   const [customInput, setCustomInput] = useState(problem.examples[0]?.input ?? '');
-  const [busy, setBusy] = useState(null); // 'examples' | 'custom'
+  const [busy, setBusy] = useState(null); // 'examples' (илгээх) | 'custom'
   const [error, setError] = useState('');
-  const [result, setResult] = useState(null); // { kind, compileError?, cases?, run? }
+  const [result, setResult] = useState(null); // { kind: 'examples', verdict, cases, ... } | { kind: 'custom', run | compileError }
   const saveTimer = useRef(null);
   const runRef = useRef(null);
 
@@ -119,41 +117,39 @@ export default function CodeWorkspace({ problem }) {
     [problem.id],
   );
 
-  const callApi = async (inputs) => {
+  const callApi = async (payload) => {
     const token = await getIdToken();
-    const res = await fetch('/api/run', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-      body: JSON.stringify({ code, inputs }),
-    });
+    let res;
+    try {
+      res = await fetch('/api/run', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+        body: JSON.stringify({ code, ...payload }),
+      });
+    } catch {
+      throw new Error('Сервертэй холбогдож чадсангүй. Интернэт холболтоо шалгана уу.');
+    }
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.error || `Алдаа (${res.status})`);
-    return data.results;
+    return data;
   };
 
-  const runExamples = async () => {
+  /** Илгээх: жишээ + нууц тестүүдээр серверт шалгуулна */
+  const submit = async () => {
     if (busy) return;
     setBusy('examples');
     setError('');
     setTab('examples');
     try {
-      const results = await callApi(problem.examples.map((e) => e.input));
-      const first = results[0];
-      if (first?.status === 'compile_error') {
-        setResult({ kind: 'examples', compileError: first.compileOutput });
-        return;
-      }
-      const cases = problem.examples.map((ex, i) => {
-        const r = results[i];
-        const ok = r.status === 'ok' && normalize(r.stdout) === normalize(ex.output);
-        const status = r.status === 'ok' ? (ok ? 'pass' : 'fail') : r.status;
-        return { ...ex, got: r.stdout, stderr: r.stderr, status, timeMs: r.timeMs };
-      });
-      const allPass = cases.every((c) => c.status === 'pass');
-      setResult({ kind: 'examples', cases, allPass });
-      if (allPass && !solved.has(problem.id)) {
-        solved.toggle(problem.id);
-        notify('Бүх жишээ тест давлаа! Бодлогыг "Бодсон" гэж тэмдэглэлээ.');
+      const { judge } = await callApi({ problemId: problem.id });
+      setResult({ kind: 'examples', ...judge });
+      if (judge.verdict === 'accepted') {
+        if (!solved.has(problem.id)) {
+          solved.toggle(problem.id);
+          notify(`Бүх ${judge.total} тест давлаа! Бодлогыг "Бодсон" гэж тэмдэглэлээ.`);
+        } else {
+          notify(`Бүх ${judge.total} тест давлаа!`);
+        }
       }
     } catch (e) {
       setError(e.message);
@@ -168,7 +164,9 @@ export default function CodeWorkspace({ problem }) {
     setError('');
     setTab('custom');
     try {
-      const [r] = await callApi([customInput]);
+      const {
+        results: [r],
+      } = await callApi({ inputs: [customInput] });
       setResult(r.status === 'compile_error' ? { kind: 'custom', compileError: r.compileOutput } : { kind: 'custom', run: r });
     } catch (e) {
       setError(e.message);
@@ -177,7 +175,7 @@ export default function CodeWorkspace({ problem }) {
     }
   };
 
-  runRef.current = runExamples;
+  runRef.current = submit;
   // Ctrl/Cmd + Enter → жишээгээр шалгах
   const extensions = useMemo(
     () => [
@@ -214,11 +212,11 @@ export default function CodeWorkspace({ problem }) {
         <Button
           variant="contained"
           startIcon={busy === 'examples' ? <CircularProgress size={18} color="inherit" /> : <FactCheckRounded />}
-          onClick={runExamples}
+          onClick={submit}
           disabled={Boolean(busy)}
           sx={{ whiteSpace: 'nowrap', flexShrink: 0 }}
         >
-          Жишээгээр шалгах
+          {busy === 'examples' ? 'Шалгаж байна…' : 'Илгээх'}
         </Button>
         <Button
           variant="outlined"
@@ -231,7 +229,7 @@ export default function CodeWorkspace({ problem }) {
         </Button>
         <Box sx={{ flex: 1 }} />
         <Typography variant="caption" color="text.secondary" sx={{ display: { xs: 'none', lg: 'block' }, whiteSpace: 'nowrap' }}>
-          Ctrl + Enter — шалгах
+          Ctrl + Enter — илгээх
         </Typography>
         <Tooltip title="Загвар код руу буцаах">
           <Button color="inherit" startIcon={<RestartAltRounded />} onClick={reset} disabled={Boolean(busy)} sx={{ color: 'text.secondary', whiteSpace: 'nowrap', flexShrink: 0 }}>
@@ -242,7 +240,7 @@ export default function CodeWorkspace({ problem }) {
 
       <Box sx={{ borderTop: '1px solid', borderColor: 'divider' }}>
         <Tabs value={tab} onChange={(_, v) => setTab(v)} sx={{ px: { xs: 1, md: 2 } }}>
-          <Tab value="examples" label="Жишээ тестүүд" />
+          <Tab value="examples" label="Шалгалтын үр дүн" />
           <Tab value="custom" label="Өөрийн оролт" />
         </Tabs>
       </Box>
@@ -254,7 +252,7 @@ export default function CodeWorkspace({ problem }) {
           </Alert>
         )}
 
-        {tab === 'examples' && <ExamplesPanel result={result?.kind === 'examples' ? result : null} count={problem.examples.length} />}
+        {tab === 'examples' && <JudgePanel result={result?.kind === 'examples' ? result : null} />}
 
         {tab === 'custom' && (
           <Grid container spacing={2}>
@@ -289,33 +287,53 @@ export default function CodeWorkspace({ problem }) {
   );
 }
 
-function ExamplesPanel({ result, count }) {
+function JudgePanel({ result }) {
   if (!result) {
     return (
       <Typography variant="body2" color="text.secondary">
-        «Жишээгээр шалгах» дарахад таны код {count} жишээ тест дээр ажиллаж, хариуг харьцуулна. Бүгд зөв бол бодлого автоматаар «Бодсон» болно.
+        «Илгээх» дарахад таны код жишээ тестүүд болон нууц тестүүд дээр ажиллаж, хариуг харьцуулна. Бүх тест давбал бодлого автоматаар «Бодсон» болно.
       </Typography>
     );
   }
-  if (result.compileError) return <CompileError text={result.compileError} />;
+  if (result.verdict === 'compile_error') return <CompileError text={result.compileError} />;
+
+  const v = VERDICT[result.verdict] ?? VERDICT.wrong_answer;
+  const examples = result.cases.filter((c) => c.kind === 'example');
+  const hidden = result.cases.filter((c) => c.kind === 'hidden');
 
   return (
     <Stack spacing={2}>
-      {result.allPass ? (
-        <Alert severity="success" icon={<CheckCircleRounded />} sx={{ borderRadius: 3 }}>
-          <b>Бүх жишээ тест давлаа!</b> Гэхдээ жинхэнэ тестүүд илүү том байж болно — хязгаарлалтыг дахин нэг шалгаарай.
-        </Alert>
-      ) : (
-        <Alert severity="warning" sx={{ borderRadius: 3 }}>
-          {result.cases.filter((c) => c.status === 'pass').length} / {result.cases.length} жишээ зөв байна.
-        </Alert>
+      <Alert severity={v.severity} icon={result.verdict === 'accepted' ? <CheckCircleRounded /> : undefined} sx={{ borderRadius: 3 }}>
+        <b>{v.text}</b> — {result.passed} / {result.total} тест зөв.
+      </Alert>
+
+      {hidden.length > 0 && (
+        <Box>
+          <Label>Нууц тестүүд</Label>
+          <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
+            {hidden.map((c) => {
+              const s = STATUS[c.status] ?? STATUS.runtime_error;
+              return (
+                <Tooltip key={c.index} title={`${s.label} · ${c.timeMs} ms`}>
+                  <Chip size="small" color={s.color} icon={s.icon} label={`Тест ${c.index}`} variant={c.status === 'pass' ? 'outlined' : 'filled'} />
+                </Tooltip>
+              );
+            })}
+          </Stack>
+          {hidden.some((c) => c.status !== 'pass') && (
+            <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1 }}>
+              Нууц тестийн оролт харагдахгүй. Хязгаарын утгууд (хамгийн бага/их тоо, long long хэрэгтэй эсэх, n = 1 гэх мэт) дээр кодоо «Өөрийн оролт» хэсэгт туршаарай.
+            </Typography>
+          )}
+        </Box>
       )}
-      {result.cases.map((c, i) => {
+
+      {examples.map((c) => {
         const s = STATUS[c.status] ?? STATUS.runtime_error;
         return (
-          <Box key={i} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 3, p: 2 }}>
+          <Box key={c.index} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 3, p: 2 }}>
             <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: c.status === 'pass' ? 0 : 1.5 }}>
-              <Typography fontWeight={700}>Жишээ {i + 1}</Typography>
+              <Typography fontWeight={700}>Жишээ {c.index}</Typography>
               <Chip size="small" color={s.color} icon={s.icon} label={s.label} variant="outlined" />
               <Box sx={{ flex: 1 }} />
               <Typography variant="caption" color="text.secondary" sx={{ fontFamily: FONT_MONO }}>
@@ -330,7 +348,7 @@ function ExamplesPanel({ result, count }) {
                 </Grid>
                 <Grid item xs={12} sm={6} md={4}>
                   <Label>Хүлээгдэж буй</Label>
-                  <Mono>{c.output}</Mono>
+                  <Mono>{c.expected}</Mono>
                 </Grid>
                 <Grid item xs={12} sm={6} md={4}>
                   <Label>Таны гаралт</Label>

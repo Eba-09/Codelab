@@ -68,15 +68,18 @@ export async function ensureUserDoc(db, user, local) {
   return added;
 }
 
-/** Нэг бичилтээр: жагсаалт + огноо + сүүлд идэвхтэй */
+/**
+ * Нэг бичилтээр: жагсаалт + огноо + сүүлд идэвхтэй.
+ * `merge` ашигладаг тул хэрэглэгчийн doc хараахан үүсээгүй байсан ч (нэгтгэл амжилтгүй болсон г.м.) бичигдэнэ.
+ */
 export function toggleProgress(db, uid, field, id, add) {
   const patch = {
     [field]: add ? arrayUnion(id) : arrayRemove(id),
     updatedAt: serverTimestamp(),
     lastActiveAt: serverTimestamp(),
   };
-  if (field === 'solved') patch[`solvedAt.${id}`] = add ? serverTimestamp() : deleteField();
-  return updateDoc(userRef(db, uid), patch);
+  if (field === 'solved') patch.solvedAt = { [id]: add ? serverTimestamp() : deleteField() };
+  return setDoc(userRef(db, uid), patch, { merge: true });
 }
 
 /** Нэр шинэчлэх. Doc хараахан үүсээгүй байж болох тул merge ашиглана. */

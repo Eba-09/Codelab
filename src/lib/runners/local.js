@@ -47,7 +47,7 @@ export async function run({ code, stdin }) {
       return { status: 'compile_error', stdout: '', stderr: '', compileOutput: truncate(c.stderr), exitCode: c.code, timeMs: 0 };
     }
     const started = Date.now();
-    const r = await exec(path.join(dir, 'main'), [], { cwd: dir, input: stdin ?? '', timeoutMs: LIMITS.timeLimitSec * 1000 });
+    const r = await exec(path.join(dir, 'main'), [], { cwd: dir, input: stdin ?? '', timeoutMs: LIMITS.wallLimitSec * 1000 });
     const timeMs = Date.now() - started;
     return {
       status: r.killed ? 'timeout' : r.code !== 0 ? 'runtime_error' : 'ok',
